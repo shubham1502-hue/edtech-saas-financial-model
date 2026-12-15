@@ -15,6 +15,7 @@ jobs:
           python-version: '3.11'
       - name: Inspect original workbook formulas and caches
         run: python tools/audit_workbook.py EdTech_SaaS_Financial_Model.xlsx --json /tmp/workbook-audit.json
+      - run: python -m pip install -r requirements-workbook.txt
       - name: Validate independent scenario model
         run: |
           python -m unittest discover -s tests -v

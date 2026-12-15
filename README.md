@@ -10,9 +10,14 @@ The original [Excel workbook](EdTech_SaaS_Financial_Model.xlsx) is retained as a
 
 The companion is a simplified, independently constructed model with synthetic inputs, not employer or customer financial data. The published results are scenario outputs, not actual business outcomes. See the scenario guide for exclusions and interpretation.
 
+## Spreadsheet companion
+
+Generate a separate formula-driven Excel workbook from the planning assumptions. See [spreadsheet companion](docs/spreadsheet-companion.md) for generation, downloadable workflow artifact and validation boundaries. Native Excel recalculation remains outstanding.
+
 ## Reproduce
 
 ```sh
+python -m pip install -r requirements-workbook.txt
 python -m scenarios.planning_model
 python -m unittest discover -s tests -v
 python tools/audit_workbook.py EdTech_SaaS_Financial_Model.xlsx
