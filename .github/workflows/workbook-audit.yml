@@ -1,0 +1,17 @@
+name: Workbook formula audit
+on:
+  pull_request:
+  push:
+    branches: [main, 'audit/financial-model-reconciliation']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inspect original workbook formulas and caches
+        run: python tools/audit_workbook.py EdTech_SaaS_Financial_Model.xlsx --json /tmp/workbook-audit.json
