@@ -1,0 +1,36 @@
+{
+  "Base": {
+    "starting_customers": 50,
+    "starting_cash": 5000000,
+    "arpu": 5000,
+    "monthly_churn": 0.02,
+    "monthly_expansion": 0.005,
+    "cac": 25000,
+    "cogs_rate": 0.2,
+    "fixed_opex_monthly": 187000,
+    "capex_monthly": 0,
+    "collection_lag_months": 0,
+    "new_customers_per_month_by_year": [
+      10,
+      12,
+      14
+    ]
+  },
+  "Downside": {
+    "starting_customers": 50,
+    "starting_cash": 5000000,
+    "arpu": 4000,
+    "monthly_churn": 0.035,
+    "monthly_expansion": 0,
+    "cac": 35000,
+    "cogs_rate": 0.25,
+    "fixed_opex_monthly": 187000,
+    "capex_monthly": 25000,
+    "collection_lag_months": 1,
+    "new_customers_per_month_by_year": [
+      7,
+      8,
+      9
+    ]
+  }
+}
