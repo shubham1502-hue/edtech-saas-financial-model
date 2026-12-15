@@ -10,16 +10,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _valid_number(value):
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value) and value >= 0)
+
+
 def forecast(a):
     required = ("starting_customers", "starting_cash", "arpu", "monthly_churn",
                 "monthly_expansion", "cac", "cogs_rate", "fixed_opex_monthly",
                 "capex_monthly", "collection_lag_months")
-    if not all(math.isfinite(a[k]) and a[k] >= 0 for k in required):
+    if not all(_valid_number(a.get(k)) for k in required):
         raise ValueError("Assumptions must be finite and nonnegative.")
     if a["monthly_churn"] > 1 or a["cogs_rate"] > 1 or a["collection_lag_months"] not in (0, 1):
         raise ValueError("Invalid rate or collection lag (0 or 1 month).")
-    additions = a["new_customers_per_month_by_year"]
-    if len(additions) != 3 or not all(math.isfinite(x) and x >= 0 for x in additions):
+    additions = a.get("new_customers_per_month_by_year")
+    if (not isinstance(additions, (list, tuple)) or len(additions) != 3
+            or not all(_valid_number(x) for x in additions)):
         raise ValueError("Expected three nonnegative annual acquisition paces.")
     customers = a["starting_customers"]
     mrr = customers * a["arpu"]
