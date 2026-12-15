@@ -54,8 +54,29 @@ def build(path, assumptions):
             for j, name in enumerate(names, 1):
                 inputs.write_number(11+y, j, assumptions[name]["new_customers_per_month_by_year"][y], inp)
                 inputs.write_comment(11+y, j, "Source: scenarios/assumptions.json; illustrative acquisition pace.")
+        # Data validation catches ordinary edits. A second check also catches
+        # pasted values and cleared cells, which can bypass the edit prompt.
+        for area in ("B2:C4", "B6:C7", "B9:C10", "B12:C14"):
+            inputs.data_validation(area, {
+                "validate": "decimal", "criteria": ">=", "value": 0,
+                "ignore_blank": False, "error_message": "Enter a nonnegative number.",
+            })
+        for area in ("B5:C5", "B8:C8", "B11:C11"):
+            lag = area == "B11:C11"
+            inputs.data_validation(area, {
+                "validate": "integer" if lag else "decimal", "criteria": "between",
+                "minimum": 0, "maximum": 1, "ignore_blank": False,
+                "error_message": "Enter 0 or 1 month." if lag else "Enter a rate from 0% to 100%.",
+            })
+        inputs.write("A16", "Input status")
+        inputs.write("D16", "Use numbers only. Churn and COGS must be 0% to 100%. Lag must be 0 or 1 month.")
         for j, name in enumerate(names, 1):
             col = "BC"[j-1]
+            status = (
+                f'=IFERROR(IF(AND(COUNT({col}2:{col}14)=13,MIN({col}2:{col}14)>=0,'
+                f'{col}5<=1,{col}8<=1,OR({col}11=0,{col}11=1)),"OK","Check inputs"),"Check inputs")'
+            )
+            inputs.write_formula(f"{col}16", status, None, "OK")
             ws = wb.add_worksheet(name)
             ws.hide_gridlines(2)
             ws.freeze_panes(1, 1)
@@ -96,7 +117,8 @@ def build(path, assumptions):
                 ]
                 ws.write_number(i-1, 0, v["month"])
                 for k, (key, expr) in enumerate(zip(COLUMNS[1:], fs), 1):
-                    ws.write_formula(i-1, k, expr, formula if k<5 else currency, v[key])
+                    guarded = f'=IF({ref(16)}="OK",{expr[1:]},NA())'
+                    ws.write_formula(i-1, k, guarded, formula if k<5 else currency, v[key])
             ws.conditional_format("W2:W37", {"type":"cell","criteria":"<","value":0,"format":wb.add_format({"bg_color":"#FCE8E6","font_color":"#A61C00"})})
         annual.write("A1", "36-month SaaS planning | INR", title)
         annual.write("A2", "Synthetic assumptions; not an actual forecast. Edit blue inputs on Assumptions.")
@@ -107,7 +129,7 @@ def build(path, assumptions):
         annual.set_column("C:K", 19)
         annual.freeze_panes(4, 2)
         index = 4
-        for name in names:
+        for name, col in zip(names, "BC"):
             a = assumptions[name]
             rows = results[name]
             for y, v in enumerate(summarize(name, a, rows)):
@@ -128,7 +150,8 @@ def build(path, assumptions):
                 annual.write(index, 0, name)
                 annual.write_number(index, 1, y+1)
                 for k,(expr,value) in enumerate(fields,2):
-                    annual.write_formula(index,k,expr,currency,value)
+                    guarded = f'=IF(Assumptions!${col}$16="OK",{expr[1:]},"Check inputs")'
+                    annual.write_formula(index, k, guarded, currency, value)
                 index += 1
         annual.write("A13", "Cash below zero is an unfunded continuation; see scenarios/README.md for exclusions.")
         chart = wb.add_chart({"type":"line"})

@@ -15,4 +15,4 @@ The original workbook closes with INR 8,883,817.96 cached cash; this is not a va
 
 ## Remediation boundary
 
-The independent [planning companion](../scenarios/README.md) makes acquisition cost and cash timing explicit, tests alternative operating assumptions, and tracks earliest cash exhaustion. Its results are not a recalculation of the original workbook. The original workbook remains a legacy learning artifact pending native spreadsheet formula remediation and recalculation. Keep issue #1 open until that is complete.
+The independent [planning companion](../scenarios/README.md) makes acquisition cost and cash timing explicit, tests alternative operating assumptions, and tracks earliest cash exhaustion. Its results are not a recalculation of the original workbook. The original workbook remains a legacy learning artifact pending native spreadsheet formula remediation and recalculation. See the separate [companion recalculation](spreadsheet-companion.md#desktop-excel-recalculation). That comparison covers the generated workbook only.
