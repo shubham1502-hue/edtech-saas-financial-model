@@ -1,6 +1,6 @@
 # Model Assumptions
 
-All inputs below map directly to blue cells in the **Assumptions** sheet of `EdTech_SaaS_Financial_Model.xlsx`. Edit those cells to run your own scenario - everything else is formula-driven.
+These notes describe the preserved original workbook. Its acquisition expense, burn labels, cash status and undefined ratios have [known limitations](docs/legacy-workbook-audit.md). For scenario analysis use the [independent planning assumptions](scenarios/README.md) and the [spreadsheet input checks](docs/spreadsheet-companion.md#input-checks). The companion charges acquisition cost once per new customer and allows immediate or one-month collections.
 
 ---
 
